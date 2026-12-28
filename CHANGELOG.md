@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
-## [0.3.0] - Unreleased
+## [0.3.0] - 2026-12-28
 
 See "Upgrading from 0.1.x or 0.2.x" in the README.
 
@@ -26,7 +26,8 @@ Installing:
   `ERESOLVE`. `next-auth` 4.24.15 changes two things itself: `NEXTAUTH_URL` now wins over the host
   from the request headers (used on Vercel and with `AUTH_TRUST_HOST`), so a deployment that
   serves several domains, or Vercel previews, must leave it unset, and then use `getServerSession`
-  and the secure cookie options for `getToken` and `withAuth` on HTTPS. And a sign in started
+  and the secure cookie options for `getToken` and `withAuth` on HTTPS. On an HTTPS site it must
+  start with `https://`, or everyone who is signed in appears signed out. And a sign in started
   before the deploy fails once at the callback.
 
 TypeScript:
@@ -129,11 +130,11 @@ Refreshing:
   growing to at most a minute unless `Retry-After` asks for longer, and one request at a time
   checks whether Subrite is back. The pause does not grow for `500 server_error`, which can be
   one account's bad data, so each broken account adds one pause (10 seconds in a quiet moment, up
-  to a minute right after a long outage) plus how long its check waits on Subrite. During an outage the client's pause replaces each refresh token's own wait, so a check
-  comes at least once a minute even when only users whose tokens already failed are around. When
-  a check finds Subrite back, everyone refreshes right away. Signing out twice while a check runs
-  doesn't hold refreshes up, and a clock that steps back never makes a token wait longer than it
-  was told to.
+  to a minute right after a long outage) plus how long its check waits on Subrite. During an
+  outage the client's pause replaces each refresh token's own wait, so a check comes at least once
+  a minute even when only users whose tokens already failed are around. When a check finds Subrite
+  back, everyone refreshes right away. Signing out twice while a check runs doesn't hold refreshes
+  up, and a clock that steps back never makes a token wait longer than it was told to.
 - Requests that hold the same refresh token share one refresh within a server process, also
   across the copies of the library that Next.js loads for different routers. When Subrite
   replaced the refresh token, a later request with an old cookie gets the new tokens from memory
