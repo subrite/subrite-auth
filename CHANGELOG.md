@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
-## [0.3.0] - 2026-12-28
+## [0.3.0] - 2026-12-31
 
 See "Upgrading from 0.1.x or 0.2.x" in the README.
 
