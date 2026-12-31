@@ -27,15 +27,18 @@ CI runs all checks on every push to `develop` and on pull requests.
 
 - In `CHANGELOG.md`, give the changes under `[Unreleased]` their version heading, add a new empty
   `[Unreleased]` section above it, and add a link for the new version at the bottom.
+- Set the release date in the heading before merging.
 - Bump the version. `preversion` runs the lint, format check, type check and tests first:
 
       npm version X.Y.Z --no-git-tag-version
 
 ### After merging
 
-On the merged commit, put the release date in the `CHANGELOG.md` heading if it is still missing,
-then tag and publish. `prepublishOnly` runs the lint, type check, tests and package check first.
+1. [Create a release](https://github.com/subrite/subrite-auth/releases/new) on GitHub with the new
+   tag `vX.Y.Z` and `main` as the target. The `publish.yml` workflow runs the lint, type check, tests
+   and package check, and stages the version on npm.
+2. Approve the staged version on [npmjs.com](https://www.npmjs.com/package/@subrite/next-auth-provider)
+   with two-factor authentication. It is not public before that.
 
-    git tag vX.Y.Z
-    git push origin vX.Y.Z
-    npm publish --access public
+npm trusts the workflow through the package's trusted publisher setting, so there is no npm token.
+Renaming `publish.yml` breaks it until the setting is changed too.
